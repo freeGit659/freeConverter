@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>freeConverter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <main class="container">
+
+    <header>
+      <h1>free<span>Converter</span></h1>
+      <p class="tagline">LOCAL · PRIVATE · FREE — Không upload lên server</p>
+    </header>
+
+    <!-- STEP 1: UPLOAD -->
+    <section class="card" id="step-upload">
+      <div class="step-label">01 — CHỌN FILE</div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="drop-icon">⬆</div>
+        <div class="drop-text">Kéo & thả file PDF vào đây</div>
+        <div class="drop-sub">hoặc chọn từ máy tính</div>
+        <div class="btn-row">
+          <label class="btn">
+            Chọn file(s)
+            <input type="file" id="fileInput" multiple accept=".pdf" />
+          </label>
+          <label class="btn btn-outline">
+            Chọn thư mục
+            <input type="file" id="folderInput" webkitdirectory multiple />
+          </label>
+        </div>
+      </div>
+
+      <div class="file-list hidden" id="fileList">
+        <div class="file-list-head">
+          <span id="fileCount">0 file được chọn</span>
+          <button class="btn-text" id="clearBtn">Xóa tất cả</button>
+        </div>
+        <ul id="fileChips"></ul>
+      </div>
+    </section>
+
+    <!-- STEP 2: FORMAT -->
+    <section class="card hidden" id="step-format">
+      <div class="step-label">02 — ĐỊNH DẠNG ĐẦU RA</div>
+
+      <div class="format-grid">
+        <button class="fmt-btn active" data-fmt="jpeg">
+          <span class="fmt-name">JPEG</span>
+          <span class="fmt-desc">Ảnh nén, phổ biến</span>
+        </button>
+        <button class="fmt-btn soon" disabled>
+          <span class="fmt-name">PNG</span>
+          <span class="fmt-tag">Sắp có</span>
+        </button>
+        <button class="fmt-btn soon" disabled>
+          <span class="fmt-name">WEBP</span>
+          <span class="fmt-tag">Sắp có</span>
+        </button>
+        <button class="fmt-btn soon" disabled>
+          <span class="fmt-name">DOCX</span>
+          <span class="fmt-tag">Sắp có</span>
+        </button>
+      </div>
+
+      <div class="options-row">
+        <div class="opt-item">
+          <label class="opt-label">CHẤT LƯỢNG</label>
+          <div class="slider-wrap">
+            <input type="range" id="quality" min="0.4" max="1" step="0.05" value="0.92" />
+            <span id="qualityVal">92%</span>
+          </div>
+        </div>
+        <div class="opt-item">
+          <label class="opt-label">ĐỘ PHÂN GIẢI</label>
+          <div class="slider-wrap">
+            <input type="range" id="scale" min="1" max="3" step="0.5" value="2" />
+            <span id="scaleVal">2×</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-convert" id="convertBtn">
+        <span id="convertBtnText">⚡ BẮT ĐẦU CONVERT</span>
+      </button>
+    </section>
+
+    <!-- STEP 3: PROGRESS -->
+    <section class="card hidden" id="step-progress">
+      <div class="step-label">03 — ĐANG XỬ LÝ</div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+
+    <!-- STEP 4: RESULTS -->
+    <section class="card hidden" id="step-result">
+      <div class="result-head">
+        <div class="step-label">04 — KẾT QUẢ</div>
+        <div class="result-actions">
+          <button class="btn btn-outline" id="resetBtn">↺ Convert khác</button>
+          <button class="btn" id="zipBtn">⬇ Tải tất cả (.zip)</button>
+        </div>
+      </div>
+      <div class="result-grid" id="resultGrid"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>freeConverter © 2025 — Mọi xử lý diễn ra 100% trên trình duyệt của bạn</span>
+  </footer>
+
+  <!-- CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
